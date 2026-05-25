@@ -5,6 +5,7 @@ import { motion, useAnimation, useReducedMotion } from "framer-motion";
 import { HomeHero } from "@/components/home-hero";
 import { ImpactContinuum } from "@/components/impact-continuum";
 import { Navbar } from "@/components/navbar";
+import { ShowcaseCarousel } from "@/components/showcase-carousel";
 import { Wordmark } from "@/components/wordmark";
 
 /* ─── Shared scroll-reveal animation config ─── */
@@ -20,18 +21,6 @@ const revealStrongVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.14 },
-  },
-};
-
-const staggerItem = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 },
-};
-
 const partnerStaggerContainer = {
   hidden: {},
   visible: {
@@ -43,43 +32,6 @@ const partnerStaggerItem = {
   hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0 },
 };
-
-const serviceSpotlights = [
-  {
-    label: "INDUSTRIAL FOCUS",
-    title: "Digital tools for industrial sales teams",
-    description:
-      "From product catalogues to executive dashboards, we help industrial companies organize information, support sales teams and accelerate requests.",
-    accent: "cyan",
-    backgroundImage:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",
-    features: [
-      ["Smart Product Search & Filtering", "Product discovery", "layers"],
-      ["Interactive Points of Sale Map", "Location intelligence", "globe"],
-      ["Real-Time Dashboard", "Live business view", "chart"],
-      ["Smart Algorithm Systems", "Automation logic", "monitor"],
-    ],
-  },
-  {
-    label: "PRODUCTION FOCUS",
-    title: "Audiovisual Production",
-    description:
-      "Premium cinematic content for industrial, agricultural, and corporate brands.",
-    accent: "orange",
-    backgroundImage:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
-    features: [
-      ["Industrial Documentary Films", "Corporate storytelling", "play"],
-      ["Agriculture & Field Filmmaking", "On-site production", "globe"],
-      ["Corporate Photo & Video Assets", "Brand communication", "briefcase"],
-      [
-        "Cinematic Video & High-Resolution Photography",
-        "Premium visual content",
-        "monitor",
-      ],
-    ],
-  },
-];
 
 const capabilityStrip = [
   {
@@ -128,26 +80,32 @@ const partners = [
   {
     name: "NESDA",
     image: "https://i.imgur.com/KUYQWUj.png",
+    tag: "Startup Support",
   },
   {
     name: "CPA BANK",
     image: "https://i.imgur.com/nCG38z6.png",
+    tag: "Finance",
   },
   {
     name: "SWISS J & I",
     image: "https://i.imgur.com/2saBc9y.png",
+    tag: "Trading",
   },
   {
     name: "CAMPUS S@I PARIS",
     image: "https://i.imgur.com/UbmuAp5.png",
+    tag: "Education",
   },
   {
     name: "IPEX LONDON",
     image: "https://i.imgur.com/gcv0haP.png",
+    tag: "Events",
   },
   {
     name: "OIL BRIDGE",
     image: "https://i.imgur.com/87SRk6h.png",
+    tag: "Trading",
   },
   {
     name: "Partner Name 07",
@@ -160,14 +118,6 @@ const partners = [
       "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=85",
   },
 ];
-
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#56C7FF]/85">
-      {children}
-    </p>
-  );
-}
 
 function LineIcon({ name }: { name: string }) {
   const common = {
@@ -288,6 +238,8 @@ function OfferCard({
   cta,
   icon,
   children,
+  chips,
+  accent = "cyan",
   cardVisible = false,
 }: {
   href: string;
@@ -296,6 +248,8 @@ function OfferCard({
   cta: string;
   icon: string;
   children: ReactNode;
+  chips?: string[];
+  accent?: "cyan" | "orange";
   cardVisible?: boolean;
 }) {
   const cardCtrl = useAnimation();
@@ -349,12 +303,36 @@ function OfferCard({
       <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#56C7FF]/35 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="relative">{children}</div>
       <div className="relative">
-        <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#56C7FF]/10 text-[#56C7FF]">
+        <span className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 ${accent === "orange" ? "bg-[#FF4B16]/10 text-[#FF4B16]" : "bg-[#56C7FF]/10 text-[#56C7FF]"}`}>
           <LineIcon name={icon} />
         </span>
         <h3 className="text-3xl font-bold tracking-[-0.045em] text-white">{title}</h3>
-        <p className="mt-3 text-sm leading-[1.85] text-white/62">{text}</p>
-        <p className="mt-5 text-sm font-bold text-[#FF4B16] transition group-hover:translate-x-1">{cta}</p>
+        <p className="mt-3 text-sm leading-[1.85] text-white/68">{text}</p>
+        {chips && chips.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {chips.map((chip) => (
+              <span
+                key={chip}
+                className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] backdrop-blur-sm ${
+                  accent === "orange"
+                    ? "border-[#FF4B16]/20 bg-[#FF4B16]/10 text-[#FF4B16]/80"
+                    : "border-[#56C7FF]/20 bg-[#56C7FF]/10 text-[#56C7FF]/80"
+                }`}
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+        )}
+        <span
+          className={`mt-5 inline-flex items-center rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 group-hover:translate-x-0.5 ${
+            accent === "orange"
+              ? "border-[#FF4B16]/25 bg-[#FF4B16]/10 text-[#FF4B16] group-hover:bg-[#FF4B16]/14"
+              : "border-[#56C7FF]/25 bg-[#56C7FF]/10 text-[#56C7FF] group-hover:bg-[#56C7FF]/14"
+          }`}
+        >
+          {cta}
+        </span>
       </div>
     </motion.a>
   );
@@ -429,7 +407,7 @@ function CapabilityStrip() {
               <h3 className="mt-4 text-sm font-bold tracking-[-0.01em] text-white/88 transition group-hover:text-white">
                 {item.title}
               </h3>
-              <p className="mx-auto mt-2 max-w-[15rem] text-xs leading-5 text-white/52">
+              <p className="mx-auto mt-2 max-w-[15rem] text-xs leading-5 text-white/56">
                 {item.description}
               </p>
 
@@ -450,87 +428,6 @@ function CapabilityStrip() {
   );
 }
 
-function ServiceFeatureGrid({
-  features,
-  accent,
-}: {
-  features: string[][];
-  accent: string;
-}) {
-  const isOrange = accent === "orange";
-  const iconClass = isOrange
-    ? "bg-[#FF4B16]/10 text-[#FF4B16]"
-    : "bg-[#56C7FF]/10 text-[#56C7FF]";
-  const valueClass = isOrange ? "text-[#FF4B16]" : "text-[#56C7FF]";
-
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {features.map(([title, value, icon]) => (
-        <div
-          key={title}
-          className="rounded-[1.4rem] border border-white/10 bg-white/[0.06] p-5 shadow-[0_16px_45px_rgba(0,0,0,0.16)]"
-        >
-          <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-2xl ${iconClass}`}>
-            <LineIcon name={icon} />
-          </span>
-          <p className="text-lg font-bold text-white">{title}</p>
-          <p className={`mt-2 text-sm font-semibold ${valueClass}`}>{value}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ServiceSpotlightCard({
-  label,
-  title,
-  description,
-  features,
-  accent,
-  backgroundImage,
-}: {
-  label: string;
-  title: string;
-  description: string;
-  features: string[][];
-  accent: string;
-  backgroundImage: string;
-}) {
-  return (
-    <article
-      className={`group/spotlight relative grid gap-7 overflow-hidden rounded-[2rem] border border-white/[0.12] bg-white/[0.045] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[3px] hover:border-white/[0.18] hover:bg-white/[0.06] sm:p-8 ${
-        accent === "orange"
-          ? "hover:shadow-[0_28px_80px_rgba(255,75,22,0.08),0_0_0_1px_rgba(255,75,22,0.06)]"
-          : "hover:shadow-[0_28px_80px_rgba(86,199,255,0.08),0_0_0_1px_rgba(86,199,255,0.06)]"
-      }`}
-    >
-      {/* Top-edge accent glow line */}
-      <span
-        className={`pointer-events-none absolute inset-x-8 top-0 z-20 h-px transition-opacity duration-300 opacity-0 group-hover/spotlight:opacity-100 ${
-          accent === "orange"
-            ? "bg-gradient-to-r from-transparent via-[#FF4B16]/40 to-transparent"
-            : "bg-gradient-to-r from-transparent via-[#56C7FF]/40 to-transparent"
-        }`}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] bg-cover bg-center bg-no-repeat opacity-[0.1]"
-        style={{ backgroundImage: `url(${backgroundImage})` }}
-      />
-      <div className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] bg-[linear-gradient(135deg,rgba(3,5,6,0.96),rgba(3,5,6,0.9)),linear-gradient(180deg,rgba(86,199,255,0.05),rgba(255,75,22,0.04))]" />
-      <div className="relative z-10">
-        <SectionLabel>{label}</SectionLabel>
-        <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.045em] sm:text-4xl">
-          {title}
-        </h2>
-        <p className="mt-5 text-base leading-[1.8] text-white/60">{description}</p>
-      </div>
-      <div className="relative z-10">
-        <ServiceFeatureGrid features={features} accent={accent} />
-      </div>
-    </article>
-  );
-}
-
 function LogoScrollerSection({
   eyebrow,
   title,
@@ -541,7 +438,7 @@ function LogoScrollerSection({
   eyebrow: string;
   title: string;
   description: string;
-  items: { name: string; image: string }[];
+  items: { name: string; image: string; tag?: string }[];
   reducedMotion?: boolean;
 }) {
   const isPartners = eyebrow === "PARTNERS";
@@ -552,7 +449,10 @@ function LogoScrollerSection({
   const visibleItems = items.slice(0, 6);
 
   return (
-    <section className={`${sectionClass} mx-auto w-full max-w-[1320px] px-5 md:px-6`}>
+    <section
+      id={isPartners ? "partners" : undefined}
+      className={`${sectionClass} mx-auto w-full max-w-[1320px] scroll-mt-28 px-5 md:px-6`}
+    >
       <motion.div
         className={`${headerClass} partners-clients-header`}
         initial={reducedMotion ? false : "hidden"}
@@ -568,6 +468,11 @@ function LogoScrollerSection({
         <p className="section-subtitle">
           {description}
         </p>
+        {isPartners && (
+          <p className="mt-3 text-[13px] leading-5 text-white/38">
+            Selected collaborations across education, finance, trading, events and digital transformation.
+          </p>
+        )}
       </motion.div>
 
       <motion.div
@@ -596,6 +501,11 @@ function LogoScrollerSection({
             <h3>
               {item.name}
             </h3>
+            {item.tag && (
+              <p className="mt-1 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-white/32">
+                {item.tag}
+              </p>
+            )}
           </motion.article>
         ))}
       </motion.div>
@@ -685,26 +595,13 @@ export default function Home() {
 
       <ImpactContinuum onCircuitReady={handleCircuitReady} />
 
+      <ShowcaseCarousel />
+
       <section
         data-business-systems
-        className="relative mx-auto w-full max-w-[1320px] px-5 pt-16 pb-16 md:px-6 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24"
+        className="relative mx-auto w-full max-w-[1320px] px-5 pt-8 pb-16 md:px-6 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
       >
-        <motion.div
-          data-business-header
-          className="max-w-2xl"
-          initial={reducedMotion ? false : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={revealVariants}
-          transition={{ duration: 0.9, ease: REVEAL_EASE }}
-        >
-          <SectionLabel>WHAT NUMIXOR BUILDS</SectionLabel>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.4rem]">
-            Premium systems for business teams
-          </h2>
-        </motion.div>
-
-        <div data-offer-grid className="relative mt-10 grid gap-6 lg:grid-cols-2 lg:pt-14">
+        <div data-offer-grid className="relative grid gap-6 lg:grid-cols-2 lg:pt-14">
           <CircuitForkBridge fired={circuitFired} reduced={reducedMotion} />
           <div data-offer-card>
             <OfferCard
@@ -713,6 +610,8 @@ export default function Home() {
               icon="monitor"
               cta="Explore digital solutions →"
               text="We build B2B applications, corporate websites, industrial product catalogues, quote request flows, POS tools and executive dashboards that help companies organize operations and accelerate sales."
+              chips={["Websites", "B2B Apps", "Dashboards", "Catalogues"]}
+              accent="cyan"
               cardVisible={leftPathComplete}
             >
               <DashboardMockup activated={leftPathComplete} />
@@ -726,6 +625,8 @@ export default function Home() {
               icon="play"
               cta="Explore production →"
               text="We create premium visual content, corporate films, product videos, interviews, photography and social campaigns that strengthen brand presence and help companies communicate with impact."
+              chips={["Corporate Films", "Product Videos", "Interviews", "Brand Content"]}
+              accent="orange"
               cardVisible={rightPathComplete}
             >
               <VideoMockup activated={rightPathComplete} />
@@ -736,27 +637,7 @@ export default function Home() {
 
       <CapabilityStrip />
 
-      <section id="industrial" className="mx-auto w-full max-w-[1320px] px-5 md:px-6 pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-14 lg:pb-24">
-        <motion.div
-          className="grid gap-5 lg:grid-cols-2"
-          initial={reducedMotion ? false : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={staggerContainer}
-        >
-          {serviceSpotlights.map((card) => (
-            <motion.div
-              key={card.title}
-              variants={staggerItem}
-              transition={{ duration: 0.9, ease: REVEAL_EASE }}
-            >
-              <ServiceSpotlightCard {...card} />
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      <div id="services" className="pt-20 md:pt-24 lg:pt-28">
+      <div id="services" className="pt-10 md:pt-12 lg:pt-14">
         <LogoScrollerSection
           eyebrow="PARTNERS"
           title="Our Partners and Clients"
@@ -774,21 +655,36 @@ export default function Home() {
         variants={revealStrongVariants}
         transition={{ duration: 0.95, ease: REVEAL_EASE }}
       >
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#56C7FF]/20 bg-[#071015] p-7 shadow-[0_22px_70px_rgba(86,199,255,0.09)] sm:p-9">
-          <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-[#56C7FF]/20 blur-3xl" />
-          <div className="absolute bottom-0 right-20 h-52 w-52 rounded-full bg-[#FF4B16]/15 blur-3xl" />
-          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <h2 className="max-w-2xl text-3xl font-extrabold tracking-[-0.045em] text-white sm:text-5xl">
-              Ready to build your next digital system?
-            </h2>
-            <a
-              href="/start-project"
-              className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#030506] shadow-[0_14px_34px_rgba(255,255,255,0.08)] transition-all duration-[280ms] hover:-translate-y-0.5 hover:bg-[#56C7FF] hover:shadow-[0_18px_44px_rgba(86,199,255,0.18)]"
-            >
-              Start a Project
-              <span aria-hidden="true">→</span>
-            </a>
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.12] bg-[#071015] p-8 shadow-[0_28px_80px_rgba(0,0,0,0.32)] sm:p-10 lg:p-14">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#56C7FF]/16 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-16 right-16 h-64 w-64 rounded-full bg-[#FF4B16]/12 blur-[80px]" />
+          <span className="pointer-events-none absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[#56C7FF]/30 to-transparent" />
+          <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-extrabold tracking-[-0.045em] text-white sm:text-4xl lg:text-5xl">
+                Ready to build a digital system that looks premium and works seriously?
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+                Websites, apps, dashboards and audiovisual content designed as one connected growth system.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="/start-project"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#030506] shadow-[0_14px_34px_rgba(255,255,255,0.08)] transition-all duration-[280ms] hover:-translate-y-0.5 hover:bg-[#56C7FF] hover:shadow-[0_18px_44px_rgba(86,199,255,0.18)]"
+              >
+                Start a Project
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#services"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white/80 backdrop-blur transition-all duration-[280ms] hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.10] hover:text-white"
+              >
+                View Services
+              </a>
+            </div>
           </div>
+          <p className="relative mt-6 text-xs text-white/32 lg:mt-8">Response within 24 hours.</p>
         </div>
       </motion.section>
 
@@ -803,12 +699,12 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1320px] px-5 md:px-6 grid gap-8 py-9 lg:grid-cols-[0.95fr_1.45fr_0.75fr] lg:items-center">
           <div>
             <Wordmark compact />
-            <p className="mt-3 text-sm text-white/52">
+            <p className="mt-3 text-sm text-white/56">
               Digital Products • B2B Apps • Audiovisual Content
             </p>
           </div>
 
-          <div className="grid gap-3 text-sm text-white/58 sm:grid-cols-3 lg:justify-items-center">
+          <div className="grid gap-3 text-sm text-white/62 sm:grid-cols-3 lg:justify-items-center">
             <a href="mailto:hello@numixor.com" className="hover:text-[#56C7FF]">
               hello@numixor.com
             </a>

@@ -56,25 +56,6 @@ const ecosystemLayers = [
   },
 ];
 
-const loopSteps = [
-  {
-    title: "Capture",
-    text: "We create professional visual material for the company.",
-  },
-  {
-    title: "Present",
-    text: "We place the brand, products and services inside a premium website or application.",
-  },
-  {
-    title: "Convert",
-    text: "Clients, partners and teams interact through forms, requests, catalogues and digital flows.",
-  },
-  {
-    title: "Control",
-    text: "The company tracks everything through dashboards and improves decisions.",
-  },
-];
-
 const businessBenefits = [
   {
     number: "01",
@@ -267,28 +248,43 @@ export default function SeniorSolutionsPage() {
 
       <BusinessImpactSection />
 
-      <section className="site-container py-10">
-        <div className="mb-8 max-w-3xl">
-          <SectionLabel>OPERATING MODEL</SectionLabel>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
-            How the Numixor Loop works
-          </h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {loopSteps.map((step, index) => (
-            <article
-              key={step.title}
-              className="rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-5 shadow-[0_16px_46px_rgba(0,0,0,0.16)]"
-            >
-              <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FF4B16]/10 text-sm font-bold text-[#FF4B16]">
-                {index + 1}
-              </span>
-              <h3 className="text-xl font-bold tracking-[-0.03em] text-white">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-white/58">{step.text}</p>
-            </article>
-          ))}
+      <section className="site-container relative z-10 py-6 md:py-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-6 shadow-[0_26px_90px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl sm:p-8 lg:p-9">
+          <div className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[#56C7FF]/16 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[#FF4B16]/14 blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/28 to-transparent" />
+
+          <div className="relative grid gap-7 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+            <div>
+              <h2 className="max-w-3xl text-3xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
+                Ready to build a connected digital growth system?
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-white/64">
+                Numixor helps senior teams turn websites, applications,
+                dashboards and audiovisual content into one clear business
+                engine.
+              </p>
+              <p className="mt-5 text-sm font-semibold text-white/48">
+                Strategy, digital systems and cinematic content — built as one
+                ecosystem.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+              <Link
+                href="/start-project"
+                className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-[#030506] shadow-[0_18px_42px_rgba(255,255,255,0.10)] transition hover:bg-[#56C7FF]"
+              >
+                Start a Project
+              </Link>
+              <Link
+                href="/#services"
+                className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white backdrop-blur-xl transition hover:border-[#FF4B16]/50 hover:text-[#FF4B16]"
+              >
+                Explore Services
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

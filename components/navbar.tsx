@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "Digital Products", href: "/products" },
   { label: "Audiovisual", href: "/audiovisual-production" },
   { label: "Senior Solutions", href: "/senior-solutions" },
+  { label: "Partners & Clients", href: "/#partners" },
   { label: "Contact Us", href: "/contact" },
 ];
 

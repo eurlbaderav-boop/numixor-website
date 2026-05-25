@@ -353,13 +353,18 @@ export function HomeHero({ introComplete = true }: { introComplete?: boolean }) 
           },
         }}
       >
-        <motion.p
+        <motion.div
           variants={labelVariants}
           transition={{ duration: 0.75, ease: easeOut, ...instant }}
-          className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-[#56C7FF]/85"
+          className="mb-6 flex flex-wrap items-center gap-2.5"
         >
-          DIGITAL SYSTEMS • INDUSTRIAL TOOLS • FILM CONTENT
-        </motion.p>
+          <span className="rounded-full border border-white/12 bg-[#06131a]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8de0ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_30px_rgba(86,199,255,0.10)] backdrop-blur-xl">
+            DIGITAL SYSTEMS
+          </span>
+          <span className="rounded-full border border-white/12 bg-[#1a0b04]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff8a3d] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_30px_rgba(255,101,0,0.13)] backdrop-blur-xl">
+            AUDIOVISUAL
+          </span>
+        </motion.div>
 
         <HeroTitle
           prefersReducedMotion={prefersReducedMotion}
