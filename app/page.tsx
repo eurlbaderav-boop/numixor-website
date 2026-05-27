@@ -338,38 +338,6 @@ function OfferCard({
   );
 }
 
-function CircuitForkBridge({ fired, reduced }: { fired: boolean; reduced: boolean }) {
-  return (
-    <div className="pointer-events-none absolute inset-x-0 -top-4 z-10 h-12 hidden lg:block" aria-hidden>
-      <svg viewBox="0 0 600 48" className="h-full w-full" preserveAspectRatio="none">
-        {/* Left branch: stem down → left card */}
-        <motion.path
-          d="M300,2 L300,22 L55,46"
-          fill="none"
-          stroke="#56C7FF"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          style={{ filter: "drop-shadow(0 0 3px rgba(86,199,255,0.75))" }}
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={fired && !reduced ? { pathLength: 1, opacity: 0.82 } : {}}
-          transition={{ duration: 0.58, ease: [0.25, 0, 0.72, 1] }}
-        />
-        {/* Right branch: fork point → right card */}
-        <motion.path
-          d="M300,22 L545,46"
-          fill="none"
-          stroke="#FF6B30"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          style={{ filter: "drop-shadow(0 0 3px rgba(255,107,48,0.65))" }}
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={fired && !reduced ? { pathLength: 1, opacity: 0.75 } : {}}
-          transition={{ duration: 0.5, ease: [0.25, 0, 0.72, 1], delay: 0.1 }}
-        />
-      </svg>
-    </div>
-  );
-}
 
 function CapabilityStrip() {
   const rm = Boolean(useReducedMotion());
@@ -513,11 +481,91 @@ function LogoScrollerSection({
   );
 }
 
+/* ─── Capsule Selector ─── */
+function CapsuleSelector({ hoveredCard, reducedMotion }: { hoveredCard: 'left' | 'right' | null; reducedMotion: boolean }) {
+  const [orbSide, setOrbSide] = useState<'left' | 'right'>('left');
+
+  useEffect(() => {
+    if (hoveredCard !== null) {
+      setOrbSide(hoveredCard);
+      return;
+    }
+    if (reducedMotion) return;
+    const interval = setInterval(() => {
+      setOrbSide((prev) => (prev === 'left' ? 'right' : 'left'));
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [hoveredCard, reducedMotion]);
+
+  const isLeft = orbSide === 'left';
+  const iconProps = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, strokeWidth: 1.8 };
+
+  return (
+    <div
+      className="relative mx-auto h-[46px] w-full max-w-[560px] rounded-[999px] border border-white/[0.08] p-[3px] shadow-[inset_0_1px_6px_rgba(0,0,0,0.45),0_0_20px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+      style={{ background: 'linear-gradient(135deg, rgba(5,10,14,0.75), rgba(12,20,28,0.70))' }}
+    >
+      <div className="relative flex h-full w-full items-center">
+        {/* Sliding capsule indicator */}
+        <motion.div
+          className="pointer-events-none absolute inset-y-0 z-0 w-1/2"
+          animate={{ x: isLeft ? 0 : '100%' }}
+          transition={reducedMotion ? { duration: 0 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div
+            className="h-full w-full rounded-[999px]"
+            style={{
+              background: isLeft
+                ? 'linear-gradient(135deg, rgba(14,165,233,0.18), rgba(8,47,73,0.18))'
+                : 'linear-gradient(135deg, rgba(249,115,22,0.16), rgba(69,26,3,0.16))',
+              border: isLeft
+                ? '1px solid rgba(56,189,248,0.32)'
+                : '1px solid rgba(249,115,22,0.32)',
+              boxShadow: isLeft
+                ? '0 0 14px 2px rgba(56,189,248,0.10), inset 0 1px 1px rgba(255,255,255,0.05)'
+                : '0 0 14px 2px rgba(249,115,22,0.08), inset 0 1px 1px rgba(255,255,255,0.05)',
+              transition: 'background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
+            }}
+          />
+        </motion.div>
+
+        {/* Left tab — Digital Products */}
+        <span
+          className={`relative z-10 flex flex-1 select-none items-center justify-center gap-2 text-[13px] font-semibold transition-colors duration-300 sm:text-[14px] ${
+            isLeft ? 'text-[#38bdf8]' : 'text-white/38 hover:text-white/52'
+          }`}
+        >
+          <svg aria-hidden="true" className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
+            <path {...iconProps} d="M4 5h16v11H4V5Z" />
+            <path {...iconProps} d="M9 20h6" />
+            <path {...iconProps} d="M12 16v4" />
+          </svg>
+          Digital Products
+        </span>
+
+        {/* Right tab — Audiovisual Production */}
+        <span
+          className={`relative z-10 flex flex-1 select-none items-center justify-center gap-2 text-[13px] font-semibold transition-colors duration-300 sm:text-[14px] ${
+            !isLeft ? 'text-[#f97316]' : 'text-white/38 hover:text-white/52'
+          }`}
+        >
+          <svg aria-hidden="true" className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
+            <path {...iconProps} d="M5 6.5h14v11H5v-11Z" />
+            <path {...iconProps} d="m10 9 5 3-5 3V9Z" />
+          </svg>
+          Audiovisual Production
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [introComplete, setIntroComplete] = useState(false);
   const [circuitFired, setCircuitFired] = useState(false);
   const [leftPathComplete, setLeftPathComplete] = useState(false);
   const [rightPathComplete, setRightPathComplete] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState<'left' | 'right' | null>(null);
   const reducedMotion = Boolean(useReducedMotion());
   const handleCircuitReady = useCallback(() => setCircuitFired(true), []);
 
@@ -599,11 +647,19 @@ export default function Home() {
 
       <section
         data-business-systems
-        className="relative mx-auto w-full max-w-[1320px] px-5 pt-8 pb-16 md:px-6 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
+        className="relative mx-auto w-full max-w-[1320px] px-5 pt-4 pb-16 md:px-6 md:pt-6 md:pb-20 lg:pt-8 lg:pb-24"
       >
-        <div data-offer-grid className="relative grid gap-6 lg:grid-cols-2 lg:pt-14">
-          <CircuitForkBridge fired={circuitFired} reduced={reducedMotion} />
-          <div data-offer-card>
+        <motion.div
+          className="mb-7 lg:mb-9"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.7, ease: REVEAL_EASE }}
+        >
+          <CapsuleSelector hoveredCard={hoveredCard} reducedMotion={reducedMotion} />
+        </motion.div>
+        <div data-offer-grid className="relative grid gap-6 lg:grid-cols-2">
+          <div data-offer-card onMouseEnter={() => setHoveredCard('left')} onMouseLeave={() => setHoveredCard(null)}>
             <OfferCard
               href="/products"
               title="Digital Products"
@@ -618,7 +674,7 @@ export default function Home() {
             </OfferCard>
           </div>
 
-          <div data-offer-card>
+          <div data-offer-card onMouseEnter={() => setHoveredCard('right')} onMouseLeave={() => setHoveredCard(null)}>
             <OfferCard
               href="/audiovisual-production"
               title="Audiovisual Production"
