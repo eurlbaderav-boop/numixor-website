@@ -77,34 +77,20 @@ const galleries = [
 
 const workReel = [
   {
-    label: "Brand Film",
-    icon: "film",
-    image: galleries[0].mainImage,
+    label: "Cinema Quality",
+    image: "https://i.imgur.com/OfocR64.png",
   },
   {
-    label: "Industrial",
-    icon: "camera",
-    image: galleries[0].thumbnails[0],
+    label: "German Audio",
+    image: "https://i.imgur.com/dvVx1HX.png",
   },
   {
-    label: "Product Video",
-    icon: "play",
-    image: galleries[2].mainImage,
+    label: "Stability",
+    image: "https://i.imgur.com/UdGgpi9.png",
   },
   {
-    label: "Interview",
-    icon: "camera",
-    image: galleries[1].mainImage,
-  },
-  {
-    label: "Editing",
-    icon: "spark",
-    image: galleries[1].thumbnails[1],
-  },
-  {
-    label: "Photography",
-    icon: "aperture",
-    image: galleries[2].thumbnails[2],
+    label: "Clean Image",
+    image: "https://i.imgur.com/nj9BcgX.png",
   },
 ];
 
@@ -220,7 +206,6 @@ function CinematicShowreel() {
       <div className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full bg-[#FF4B16]/16 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-8 -left-8 h-64 w-64 rounded-full bg-[#56C7FF]/10 blur-3xl" />
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/12 bg-[#060d12] shadow-[0_40px_110px_rgba(0,0,0,0.55),0_0_0_1px_rgba(86,199,255,0.04)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <motion.img
           src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=85"
           alt="Cinematic showreel"
@@ -324,24 +309,23 @@ function WorkReelSection() {
           {workReel.map((item) => (
             <motion.article
               key={item.label}
-              className="group relative h-[126px] min-w-[230px] snap-start overflow-hidden rounded-2xl border border-white/[0.08] bg-[#071015] shadow-[0_16px_42px_rgba(0,0,0,0.2)] transition duration-300 hover:border-[#56C7FF]/18 sm:h-[140px] sm:min-w-[292px] lg:h-[150px] lg:min-w-[300px]"
+              className="group min-w-[230px] snap-start sm:min-w-[292px] lg:min-w-[300px]"
               variants={fadeUpVariants}
               transition={{ duration: 0.75, ease: REVEAL_EASE }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.image}
-                alt={item.label}
-                className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-500 ease-out group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030506]/84 via-[#030506]/20 to-[#030506]/8" />
-              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:ring-[#FF4B16]/18" />
-              <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-white/10 bg-black/28 px-3 py-2 text-xs font-bold text-white/82 backdrop-blur-md">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF4B16]/12 text-[#FF4B16]">
-                  <Icon name={item.icon} />
-                </span>
-                {item.label}
+              <div className="relative h-[126px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#071015] shadow-[0_16px_42px_rgba(0,0,0,0.2)] transition duration-300 group-hover:border-[#56C7FF]/18 sm:h-[140px] lg:h-[150px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="absolute inset-0 h-full w-full object-cover object-center opacity-95 transition duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030506]/22 via-transparent to-[#030506]/6" />
+                <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:ring-[#FF4B16]/18" />
               </div>
+              <h3 className="mt-3 text-sm font-bold tracking-[-0.01em] text-white/86 sm:text-base">
+                {item.label}
+              </h3>
             </motion.article>
           ))}
         </div>

@@ -101,15 +101,9 @@ export function Navbar({ activePath = "/" }: { activePath?: string }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:border-[#56C7FF]/50 hover:text-white sm:inline-flex"
-          >
-            Log In
-          </a>
           <Link
             href="/start-project"
-            className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#030506] shadow-[0_16px_38px_rgba(255,255,255,0.12)] transition-all duration-[280ms] hover:-translate-y-0.5 hover:bg-[#56C7FF] hover:shadow-[0_18px_44px_rgba(86,199,255,0.2)]"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#030506] shadow-[0_16px_38px_rgba(255,255,255,0.12)] transition-all duration-[280ms] hover:-translate-y-0.5 hover:bg-[#ff7a1a] hover:shadow-[0_18px_44px_rgba(255,122,26,0.2)]"
           >
             Start a Project
           </Link>

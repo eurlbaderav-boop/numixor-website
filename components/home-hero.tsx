@@ -460,6 +460,26 @@ export function HomeHero({ introComplete = true }: { introComplete?: boolean }) 
       {/* Bottom fog */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-[#020408]/60 via-[#050b12]/20 to-transparent" />
 
+      {/* Hero studio photo — cinematic full-bleed background */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2]"
+        aria-hidden="true"
+        style={{
+          backgroundImage: "url('/hero-studio.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: '58% center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+      {/* Left-to-right dark gradient — protects headline readability */}
+      <div className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'linear-gradient(to right, #020408 5%, rgba(2,4,8,0.92) 18%, rgba(2,4,8,0.65) 32%, rgba(2,4,8,0.25) 50%, transparent 68%)' }} />
+      {/* Edge vignette — soft fade on all sides */}
+      <div className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'radial-gradient(ellipse 80% 70% at 55% 48%, transparent 30%, rgba(2,4,8,0.55) 65%, rgba(2,4,8,0.9) 100%)' }} />
+      {/* Bottom fade — blends into next section */}
+      <div className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'linear-gradient(to top, #020408 0%, rgba(2,4,8,0.5) 12%, transparent 28%)' }} />
+      {/* Top edge fade */}
+      <div className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'linear-gradient(to bottom, rgba(2,4,8,0.5) 0%, transparent 15%)' }} />
+
       {/* Mouse-follow aura */}
       {isDesktop && !prefersReducedMotion && (
         <motion.div
@@ -477,10 +497,10 @@ export function HomeHero({ introComplete = true }: { introComplete?: boolean }) 
 
       <section
         ref={sectionRef}
-        className="relative mx-auto grid w-full max-w-[1320px] items-center gap-6 px-5 pt-16 pb-3 md:px-6 md:pt-20 md:pb-4 lg:grid-cols-[0.85fr_1.15fr] lg:gap-4 lg:pt-28 lg:pb-5"
+        className="relative z-[3] mx-auto flex w-full max-w-[1320px] items-center px-5 pt-16 pb-16 md:px-6 md:pt-20 md:pb-20 lg:pt-28 lg:pb-28"
       >
       <motion.div
-        className="relative z-10"
+        className="relative z-10 w-full max-w-[620px]"
         initial="hidden"
         animate={entryReady ? "visible" : "hidden"}
         variants={{
@@ -572,202 +592,11 @@ export function HomeHero({ introComplete = true }: { introComplete?: boolean }) 
         </motion.div>
       </motion.div>
 
-      <motion.div
-        data-hero-visual
-        className="relative flex min-h-[340px] items-center justify-center lg:-mr-8 lg:min-h-[580px] lg:justify-end"
-        style={
-          enableParallax
-            ? { x: springX, y: springY }
-            : undefined
-        }
-        initial="hidden"
-        animate={entryReady ? "visible" : "hidden"}
-        variants={visualVariants}
-        transition={{ duration: 1, ease: easeOut, delay: prefersReducedMotion ? 0 : 0.55, ...instant }}
-      >
-        <motion.div
-          className="relative w-full max-w-[580px] lg:max-w-[720px]"
-          animate={
-            entryReady && enableFloat
-              ? { y: [0, -10, 0], scale: [1, 1.012, 1] }
-              : undefined
-          }
-          transition={
-            enableFloat
-              ? {
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-              : undefined
-          }
-        >
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: 30 }}
-            animate={entryReady ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 30 }}
-            transition={{
-              duration: 1,
-              ease: easeOut,
-              delay: prefersReducedMotion ? 0 : 0.65,
-              ...instant,
-            }}
-            className="relative"
-          >
-            {/* Ambient glows — visual emits light */}
-            <div className="pointer-events-none absolute -left-20 -top-20 h-[380px] w-[380px] rounded-full bg-[#0ea5e9]/[0.12] blur-[130px] lg:h-[500px] lg:w-[500px]" />
-            <div className="pointer-events-none absolute -bottom-16 -right-16 h-[340px] w-[340px] rounded-full bg-[#f97316]/[0.1] blur-[110px] lg:h-[420px] lg:w-[420px]" />
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0ea5e9]/[0.06] blur-[90px] lg:h-[340px] lg:w-[340px]" />
-
-            {/* ── Central Anamorphic Lens ── */}
-            <div className="relative z-10 mx-auto h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[400px] lg:w-[400px]">
-              {/* Outer gunmetal housing */}
-              <div className="absolute inset-0 rounded-full border-[6px] shadow-[0_0_90px_rgba(0,0,0,0.75),inset_0_2px_0_rgba(255,255,255,0.06)]" style={{ borderColor: '#1c2834', background: 'linear-gradient(145deg, #121e2a 0%, #0a1018 35%, #060c14 100%)' }}>
-                {/* Orange rim light — right/bottom */}
-                <div className="absolute -right-2 top-[10%] h-[80%] w-[10px] rounded-full bg-gradient-to-b from-transparent via-[#f97316]/55 to-transparent blur-[5px]" />
-                <div className="absolute -bottom-2 left-[18%] h-[10px] w-[64%] rounded-full bg-gradient-to-r from-transparent via-[#f97316]/35 to-transparent blur-[4px]" />
-                {/* Cyan rim light — left/top */}
-                <div className="absolute -left-2 top-[6%] h-[84%] w-[10px] rounded-full bg-gradient-to-b from-transparent via-[#0ea5e9]/50 to-transparent blur-[5px]" />
-                <div className="absolute -top-2 left-[12%] h-[10px] w-[70%] rounded-full bg-gradient-to-r from-transparent via-[#0ea5e9]/30 to-transparent blur-[4px]" />
-
-                {/* Second ring — concentric, clearer */}
-                <div className="absolute inset-[4%] rounded-full border-[3px] border-[#182838] bg-gradient-to-br from-[#0c1a28] to-[#060c14] shadow-[inset_0_3px_10px_rgba(0,0,0,0.5)]">
-                  {/* Third ring */}
-                  <div className="absolute inset-[3%] rounded-full border-[1.5px] border-white/[0.05]" />
-
-                  {/* Inner glass barrel */}
-                  <div className="absolute inset-[7%] rounded-full bg-gradient-to-br from-[#091820] to-[#030a10] shadow-[inset_0_8px_28px_rgba(0,0,0,0.75)]">
-                    {/* Iris ring — brighter */}
-                    <div className="absolute inset-[5%] rounded-full border-[2px] border-[#0ea5e9]/25 bg-gradient-to-br from-[#0ea5e9]/[0.06] to-transparent" />
-
-                    {/* Deep glass core */}
-                    <div className="absolute inset-[12%] rounded-full bg-gradient-to-br from-[#0e2235] via-[#071420] to-[#040a12] shadow-[inset_0_4px_18px_rgba(0,0,0,0.6)]">
-                      {/* Inner refraction — dual ring */}
-                      <div className="absolute inset-[10%] rounded-full border border-[#0ea5e9]/12 shadow-[inset_0_0_24px_rgba(14,165,233,0.1)]" />
-                      <div className="absolute inset-[18%] rounded-full border border-[#0ea5e9]/[0.06]" />
-
-                      {/* Central bloom — larger, breathing, 60-80px halo bleed */}
-                      <motion.div
-                        className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0ea5e9]/75 shadow-[0_0_24px_rgba(14,165,233,0.7),0_0_60px_rgba(14,165,233,0.4),0_0_100px_rgba(14,165,233,0.15)] lg:h-12 lg:w-12"
-                        animate={enableFloat ? { scale: [1, 1.3, 1], opacity: [0.75, 1, 0.75] } : undefined}
-                        transition={enableFloat ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : undefined}
-                      />
-                      {/* Soft halo bleed around center */}
-                      <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0ea5e9]/20 blur-[20px] lg:h-20 lg:w-20 lg:blur-[25px]" />
-
-                      {/* Anamorphic horizontal flare */}
-                      <div className="absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-[#0ea5e9]/35 to-transparent" />
-                      <div className="absolute left-[3%] top-1/2 h-[1.5px] w-[94%] -translate-y-1/2 bg-gradient-to-r from-transparent via-white/18 to-transparent blur-[1px]" />
-
-                      {/* Cross-flare — vertical */}
-                      <div className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#0ea5e9]/18 to-transparent" />
-
-                      {/* Sharp specular streak — top-left quadrant, studio key light catch */}
-                      <div className="absolute left-[12%] top-[8%] h-14 w-5 rotate-[-32deg] rounded-full bg-white/[0.12] blur-[4px] lg:h-20 lg:w-7" />
-                      <div className="absolute left-[18%] top-[12%] h-8 w-2 rotate-[-32deg] rounded-full bg-white/[0.2] blur-[2px] lg:h-12 lg:w-3" />
-
-                      {/* Secondary glass reflections */}
-                      <div className="absolute bottom-[10%] right-[12%] h-8 w-3 rotate-[40deg] rounded-full bg-[#f97316]/[0.14] blur-[2px] lg:h-12 lg:w-4" />
-                      <div className="absolute left-[36%] top-[18%] h-3 w-3 rounded-full bg-white/[0.1] blur-[1px]" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Outer glow halo — breathing, stronger */}
-              <motion.div
-                className="pointer-events-none absolute -inset-10 rounded-full blur-[30px] lg:-inset-14 lg:blur-[40px]"
-                style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.08) 0%, rgba(14,165,233,0.03) 40%, rgba(249,115,22,0.02) 60%, transparent 75%)' }}
-                animate={enableFloat ? { opacity: [1, 0.5, 1] } : undefined}
-                transition={enableFloat ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : undefined}
-              />
-            </div>
-
-            {/* ── Agency Artifact Cards — RIGHT side only (3 cards) ── */}
-
-            {/* 1. Product UI — top-right */}
-            <div className="absolute -right-1 top-[2%] z-20 w-[155px] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0a1520]/85 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md sm:w-[175px] lg:-right-10 lg:top-[5%] lg:w-[210px] lg:p-3.5" style={{ transform: 'perspective(800px) rotateY(-4deg) rotateX(-1deg)' }}>
-              {/* Edge lighting */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#0ea5e9]/[0.15] to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#f97316]/[0.12] to-transparent" />
-              <div className="mb-2.5 flex items-center gap-2">
-                <div className="h-2.5 w-2.5 rounded bg-[#0ea5e9] shadow-[0_0_6px_rgba(14,165,233,0.5)]" />
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-white/50">Product UI</span>
-              </div>
-              <div className="space-y-2">
-                <div className="h-2 w-full rounded bg-white/[0.07]" />
-                <div className="h-2 w-[75%] rounded bg-white/[0.05]" />
-                <div className="flex gap-2">
-                  <div className="h-5 flex-1 rounded bg-[#0ea5e9]/[0.12] shadow-[inset_0_0_6px_rgba(14,165,233,0.1)]" />
-                  <div className="h-5 flex-1 rounded bg-white/[0.04]" />
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <div className="h-1.5 w-1.5 rounded-full bg-green-400/60" />
-                  <div className="h-1.5 w-10 rounded-full bg-white/[0.06]" />
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Waveform — middle-right */}
-            <div className="absolute right-[2%] top-[42%] z-20 w-[160px] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0a1520]/85 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md sm:w-[180px] lg:-right-8 lg:top-[40%] lg:w-[215px] lg:p-3.5" style={{ transform: 'perspective(800px) rotateY(-3deg) rotateX(1deg)' }}>
-              {/* Edge lighting */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#0ea5e9]/[0.15] to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#f97316]/[0.12] to-transparent" />
-              <div className="mb-2 flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-[#f97316] shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-white/50">Waveform</span>
-                <span className="ml-auto text-[8px] text-white/30">-3.2dB</span>
-              </div>
-              <div className="flex h-12 items-center gap-[1.5px] sm:h-14 lg:h-16">
-                {[2,5,3,8,4,7,6,9,3,6,4,8,5,7,3,9,6,4,7,5,8,3,6,4,7,5,9,3,6,8].map((h, i) => (
-                  <div key={i} className="flex-1 rounded-sm bg-gradient-to-t from-[#f97316]/55 to-[#0ea5e9]/20" style={{ height: `${h * 10}%` }} />
-                ))}
-              </div>
-            </div>
-
-            {/* 3. Color Grade — bottom-right */}
-            <div className="absolute bottom-[4%] right-[1%] z-20 w-[150px] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0a1520]/85 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md sm:w-[170px] lg:-right-4 lg:bottom-[7%] lg:w-[200px] lg:p-3" style={{ transform: 'perspective(800px) rotateY(-4deg) rotateX(2deg)' }}>
-              {/* Edge lighting */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#0ea5e9]/[0.15] to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#f97316]/[0.12] to-transparent" />
-              <div className="mb-2 flex items-center gap-2">
-                <svg className="h-3 w-3 text-white/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a10 10 0 0 1 0 20" fill="currentColor" opacity="0.15" /></svg>
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-white/50">Color Grade</span>
-              </div>
-              <div className="flex h-4 gap-[2px] overflow-hidden rounded lg:h-5">
-                <div className="flex-1 bg-[#0a2830]" />
-                <div className="flex-1 bg-[#103840]" />
-                <div className="flex-1 bg-[#1a4a4a]" />
-                <div className="flex-1 bg-[#3d6050]" />
-                <div className="flex-1 bg-[#8a6540]" />
-                <div className="flex-1 bg-[#c07030]" />
-                <div className="flex-1 bg-[#e08828]" />
-                <div className="flex-1 bg-[#f0a840]" />
-              </div>
-              <div className="mt-1.5 flex h-4 gap-[2px] overflow-hidden rounded lg:h-5">
-                <div className="flex-1 bg-[#1a0e05]" />
-                <div className="flex-1 bg-[#2d1a0a]" />
-                <div className="flex-1 bg-[#4d3820]" />
-                <div className="flex-1 bg-[#a87040]" />
-                <div className="flex-1 bg-[#d4a060]" />
-                <div className="flex-1 bg-[#e8c888]" />
-                <div className="flex-1 bg-[#f0ddb0]" />
-                <div className="flex-1 bg-[#f8f0e0]" />
-              </div>
-            </div>
-
-            {/* Floor reflection — catches lens glow */}
-            <div className="pointer-events-none absolute -bottom-14 left-[5%] right-[5%] h-24 lg:-bottom-16 lg:h-32">
-              <div className="absolute inset-0 rounded-[50%] opacity-[0.06]" style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(14,165,233,0.4) 0%, rgba(249,115,22,0.15) 40%, transparent 70%)', filter: 'blur(16px)' }} />
-              <div className="absolute inset-x-[15%] top-0 h-[1px] bg-gradient-to-r from-transparent via-[#0ea5e9]/[0.12] to-transparent" />
-            </div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
     </section>
 
       {/* ── Service Rail / Control Dock — full-width structural strip ── */}
       <motion.div
-        className="relative w-full"
+        className="relative z-[3] w-full"
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
@@ -776,22 +605,18 @@ export function HomeHero({ introComplete = true }: { introComplete?: boolean }) 
         {/* Gradient top border — full width */}
         <div className="pointer-events-none absolute left-0 right-0 top-0 h-[1px]" style={{ background: 'linear-gradient(90deg, transparent 5%, rgba(14,165,233,0.35) 25%, rgba(14,165,233,0.5) 40%, rgba(249,115,22,0.4) 60%, rgba(249,115,22,0.3) 75%, transparent 95%)' }} />
 
-        <div className="relative bg-[#060e16]/70 px-5 py-4 text-center backdrop-blur-xl sm:px-8 sm:py-5">
-          <p className="relative mb-3 text-[12px] font-medium leading-relaxed text-white/45 sm:mb-3.5 sm:text-[13px]">
-            Engineering and filmmaking. One team.
-          </p>
-
-          <div className="relative flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0ea5e9]/20 bg-[#0ea5e9]/[0.08] px-3.5 py-1.5 text-[11px] font-semibold text-[#7dd3fc] transition duration-300 hover:border-[#0ea5e9]/35 hover:bg-[#0ea5e9]/[0.14] hover:shadow-[0_0_16px_rgba(14,165,233,0.15)]">
-              <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
+        <div className="relative bg-[#060e16]/70 px-5 py-5 text-center backdrop-blur-xl sm:px-8 sm:py-6">
+          <div className="relative mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <span className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-full border border-[#0ea5e9]/20 bg-[#0ea5e9]/[0.08] px-5 py-2.5 text-xs font-semibold text-[#7dd3fc] transition duration-300 hover:border-[#0ea5e9]/35 hover:bg-[#0ea5e9]/[0.14] hover:shadow-[0_0_16px_rgba(14,165,233,0.15)] sm:min-w-[220px] sm:px-6 sm:py-3 sm:text-sm">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
               Digital Products
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f97316]/20 bg-[#f97316]/[0.07] px-3.5 py-1.5 text-[11px] font-semibold text-[#fdba74] transition duration-300 hover:border-[#f97316]/35 hover:bg-[#f97316]/[0.14] hover:shadow-[0_0_16px_rgba(249,115,22,0.15)]">
-              <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 6.5h14v11H5v-11Z" /><path d="m10 9 5 3-5 3V9Z" /></svg>
+            <span className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-full border border-[#f97316]/20 bg-[#f97316]/[0.07] px-5 py-2.5 text-xs font-semibold text-[#fdba74] transition duration-300 hover:border-[#f97316]/35 hover:bg-[#f97316]/[0.14] hover:shadow-[0_0_16px_rgba(249,115,22,0.15)] sm:min-w-[220px] sm:px-6 sm:py-3 sm:text-sm">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 6.5h14v11H5v-11Z" /><path d="m10 9 5 3-5 3V9Z" /></svg>
               Audiovisual
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold text-white/55 transition duration-300 hover:border-white/18 hover:bg-white/[0.08] hover:shadow-[0_0_16px_rgba(255,255,255,0.06)]">
-              <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5" /><path d="M4 19h16" /><path d="M8 15v-4" /><path d="M12 15V8" /><path d="M16 15v-6" /></svg>
+            <span className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white/55 transition duration-300 hover:border-white/18 hover:bg-white/[0.08] hover:shadow-[0_0_16px_rgba(255,255,255,0.06)] sm:min-w-[220px] sm:px-6 sm:py-3 sm:text-sm">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5" /><path d="M4 19h16" /><path d="M8 15v-4" /><path d="M12 15V8" /><path d="M16 15v-6" /></svg>
               Performance
             </span>
           </div>
